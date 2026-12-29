@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Low windows, and phones held sideways. */
+@custom-variant short (@media (max-height: 45rem));
+@custom-variant squat (@media (max-height: 34rem) and (orientation: landscape));
+
+/* Room and permission for the sideways timeline. */
+@custom-variant ride {
+  @media (min-width: 64rem) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   DIGITAL MATTER — design tokens
+   One typeface, one light source. Colour belongs to the particles; the
+   interface itself stays white on near-black.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-*: initial;
+  --color-void: #050609;        /* page */
+  --color-pit: #0b0d13;         /* raised surface */
+  --color-seam: #23272f;        /* hairlines */
+  --color-ash: #979eac;         /* secondary text, 7.4:1 on void */
+  --color-silver: #c9ced8;      /* body text */
+  --color-white: #f4f6fa;       /* display text */
+  --color-electric: #2e5bff;    /* light, focus, hover */
+  --color-volt: #8fa9ff;        /* electric, legible as text */
+  --color-violet: #7b4dff;      /* light only */
+  --color-ember: #ff9a56;       /* the core only */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-hubot), "Helvetica Neue", Arial, sans-serif;
+
+  /* Sizes answer to width and height, so the first screen always composes. */
+  --text-monument: clamp(2.7rem, min(8.1vw, 16.5svh), 11.5rem);
+  --text-monument--line-height: 0.93;
+  --text-monument--letter-spacing: -0.052em;
+  --text-title: clamp(2.4rem, min(7.4vw, 15svh), 9rem);
+  --text-title--line-height: 0.95;
+  --text-title--letter-spacing: -0.045em;
+  --text-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.008em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.35;
+  --text-label--letter-spacing: 0.01em;
+
+  --spacing-gutter: clamp(1.25rem, 3.4vw, 4rem);
+
+  --ease-pour: cubic-bezier(0.16, 1, 0.3, 1);      /* arrivals */
+  --ease-draw: cubic-bezier(0.7, 0, 0.2, 1);       /* wipes, lines */
+  --animate-bead: bead 2.8s cubic-bezier(0.7, 0, 0.25, 1) infinite;
+
+  @keyframes bead {
+    0% { transform: translateY(-110%); }
+    65%, 100% { transform: translateY(900%); }
+  }
+}
+
+/* Portrait has width to spare in none of the three lines: size to the longest. */
+@media (orientation: portrait) {
+  :root { --text-monument: min(10.1vw, 17.5svh); --text-title: min(12.6vw, 15svh); }
+}
+
+@utility wide { font-stretch: 125%; }
+@utility outline-type {
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.1vw, 2px) var(--color-white);
+}
+
+html {
+  background: var(--color-void);
+  color: var(--color-silver);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+::selection { background: var(--color-electric); color: var(--color-white); }
+:focus-visible {
+  outline: 2px solid var(--color-volt);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* The mobile menu opens like the hole: a circle, from the button outward. */
+.menu {
+  --from: calc(100% - 3.6rem) 2.6rem;
+  clip-path: circle(0 at var(--from));
+  transition: clip-path 0.75s var(--ease-draw), display 0.75s allow-discrete, overlay 0.75s allow-discrete;
+}
+.menu[open] { clip-path: circle(150% at var(--from)); }
+@starting-style { .menu[open] { clip-path: circle(0 at var(--from)); } }
+.menu::backdrop { background: transparent; }
+html:has(.menu[open]) { overflow: hidden; }
+
+/* Text waits for its entrance only when motion is welcome, and shows itself
+   regardless if scripts never arrive. */
+@media (prefers-reduced-motion: no-preference) {
+  .await-intro { opacity: 0; animation: failsafe 0s 4s forwards; }
+}
+@keyframes failsafe { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
