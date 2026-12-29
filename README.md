@@ -7,7 +7,7 @@ Portfolio of Hein Thu Aung. One set of particles plays every part: the black hol
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to https://heinthuaung-11.github.io/ (`.github/workflows/deploy.yml`). The build is a static export, so nothing runs on a server. After adding or changing a picture in `public/images`, run `pnpm images` to make its smaller copies.
+Every push to `master` builds the site and publishes it to https://heinthuaung-11.github.io/ (`.github/workflows/deploy.yml`). The build is a static export, so nothing runs on a server. After adding or changing a picture in `public/images`, run `pnpm images` to make its smaller copies.
 
 ## Editing the content
 
