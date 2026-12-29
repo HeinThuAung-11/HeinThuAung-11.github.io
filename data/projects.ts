@@ -16,6 +16,8 @@ export type Project = {
   /** The project’s own colour. Used only inside its showcase. */
   accent: string;
   screenshots: { web: readonly Shot[]; android: readonly Shot[] };
+  /** The picture for shared links, 1200 by 630. Without one, the home picture is used. */
+  share?: string;
   /** Small versions the particles take their colours from. */
   grain?: { web: string; android: string };
   videos: readonly { src: string; poster: string; label: string }[];
@@ -47,6 +49,7 @@ export const projects: readonly Project[] = [
     ],
     technologies: ["Next.js", "React", "React Native", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Redis", "BullMQ", "API integrations", "Telegram integrations"],
     accent: "#b06cff",
+    share: "/images/share/metarecharge.jpg",
     screenshots: {
       web: [
         { src: `${mr}/web-games.webp`, label: "Games", alt: "MetaRecharge website, games page: a grid of games including Mobile Legends, PUBG Mobile and Valorant.", ...web },
@@ -103,6 +106,7 @@ export const projects: readonly Project[] = [
     ],
     technologies: ["Node.js", "Express", "TypeScript", "PostgreSQL", "Prisma", "Redis", "React", "Tailwind CSS", "Docker", "Playwright"],
     accent: "#2fd27a",
+    share: "/images/share/ecommerce-analytics.jpg",
     screenshots: {
       web: [
         { src: "/images/analytics/overview.webp", label: "Overview", alt: "Analytics dashboard in demo mode: filters, four headline totals and two revenue charts.", ...wide },
@@ -136,6 +140,7 @@ export const projects: readonly Project[] = [
     ],
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redux Toolkit", "Tailwind CSS", "NextAuth"],
     accent: "#38a9f5",
+    share: "/images/share/job-tracker.jpg",
     screenshots: {
       web: [
         { src: "/images/job-tracker/applications.webp", label: "Applications", alt: "Job Tracker, applications page, listing sample jobs with their statuses.", ...wide },

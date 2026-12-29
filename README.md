@@ -9,6 +9,10 @@ Portfolio of Hein Thu Aung. One set of particles plays every part: the black hol
 
 Every push to `master` builds the site and publishes it to https://heinthuaung-11.github.io/ (`.github/workflows/deploy.yml`). The build is a static export, so nothing runs on a server. After adding or changing a picture in `public/images`, run `pnpm images` to make its smaller copies.
 
+## Shared links
+
+The title and summary come from `data/personal.ts` and `data/projects.ts`. The pictures are in `public/images/share`, 1200 by 630; give a changed picture a new name, because apps remember the old one. If the site moves to another address, change `site` in `data/personal.ts`.
+
 ## Editing the content
 
 Everything written on the site lives in `data/`.

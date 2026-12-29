@@ -11,13 +11,20 @@ import { PlayMark } from "@/components/ui/PlayMark";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { personal } from "@/data/personal";
 import { findProject, projects } from "@/data/projects";
+import { shareable } from "@/lib/share";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = findProject((await params).slug);
-  return project ? { title: `${project.name} — ${personal.name}`, description: project.description } : {};
+  if (!project) return {};
+  return shareable({
+    path: `/projects/${project.slug}/`,
+    title: `${project.name} — ${personal.name}`,
+    description: project.description,
+    ...(project.share && { image: project.share, alt: `${project.name}, shown in a real screenshot.` }),
+  });
 }
 
 const external = { target: "_blank", rel: "noreferrer" } as const;
